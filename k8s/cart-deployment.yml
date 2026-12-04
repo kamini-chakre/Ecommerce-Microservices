@@ -1,0 +1,40 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cart-service
+  namespace: ecommers
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cart-service
+  template:
+    metadata:
+      labels:
+        app: cart-service
+    spec:
+      containers:
+        - name: cart-service
+          image: ecommerce-cart:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 4002
+          env:
+            - name: DB_HOST
+              value: "database"
+            - name: DB_PORT
+              value: "3306"
+            - name: DB_USER
+              value: "root"
+            - name: DB_NAME
+              value: "ecommerce"
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: database-secret
+                  key: MYSQL_ROOT_PASSWORD
+            - name: PRODUCT_SERVICE_URL
+              value: "http://product-service:4001"
+            - name: INVENTORY_SERVICE_URL
+              value: "http://inventory-service:4005"

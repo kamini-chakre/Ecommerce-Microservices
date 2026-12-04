@@ -1,0 +1,43 @@
+
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-service
+  namespace: ecommers
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: order-service
+  template:
+    metadata:
+      labels:
+        app: order-service
+    spec:
+      containers:
+        - name: order-service
+          image: ecommers-order:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 4003
+          env:
+            - name: DB_HOST
+              value: "database"
+            - name: DB_PORT
+              value: "3306"
+            - name: DB_USER
+              value: "root"
+            - name: DB_NAME
+              value: "ecommerce"
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: database-secret
+                  key: MYSQL_ROOT_PASSWORD
+            - name: CART_SERVICE_URL
+              value: "http://cart-service:4002"
+            - name: PAYMENT_SERVICE_URL
+              value: "http://payment-service:4004"
+            - name: INVENTORY_SERVICE_URL
+              value: "http://inventory-service:4005"

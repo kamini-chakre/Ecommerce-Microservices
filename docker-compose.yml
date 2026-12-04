@@ -1,0 +1,93 @@
+services:
+  #frontend
+  frontend:
+    image: ecommers-frontend:v1
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - cart-service
+      - product-service
+
+
+     # cart service
+  cart-service:
+    image: ecommerce-cart:v1
+    build: ./cart-service
+    ports:
+      - "4002:4002"
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+    depends_on:
+      - mysql
+
+  #product service
+  product-service:
+     image: ecommers-product:v1   
+     build: ./product-service
+     environment:
+       DB_HOST: mysql
+       DB_PORT: "3306"
+     depends_on:
+       - mysql
+
+
+    #orderservice
+  order-service:
+     image: ecommers-order:v1      
+     build: ./order-service
+     environment:
+       DB_HOST: mysql
+       DB_PORT: "3306"
+     depends_on:
+       - mysql
+
+       
+    #payment service
+  payment-service:
+     image: ecommers-payment:v1    
+     build: ./payment-service
+     environment:
+       DB_HOST: mysql
+       DB_PORT: "3306"
+     depends_on:
+       - mysql
+
+
+           
+    #user service
+  user-service:
+     image: ecommers-user:v1  
+     build: ./user-service
+     environment:
+       DB_HOST: mysql
+       DB_PORT: "3306"
+     depends_on:
+       - mysql
+
+        
+    #inventory service
+  inventory-service:
+     image: ecommers-inventory:v1  
+     build: ./inventory-service
+     environment:
+       DB_HOST: mysql
+       DB_PORT: "3306"
+     depends_on:
+       - mysql
+
+
+      # mysql database
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: ecommerce
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: kemani6
+      MYSQL_ROOT_PASSWORD: kemani7
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+volumes:
+  mysql-data:
