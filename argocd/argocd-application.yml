@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/kemanichakre/Ecommerce-Microservices.git
+    repoURL: https://github.com/kamini-chakre/Ecommerce-Microservices.git
     targetRevision: main
     path: k8s
   destination:
