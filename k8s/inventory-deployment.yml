@@ -18,6 +18,13 @@ spec:
         - name: inventory-service
           image: ecommers-inventory:v1
           imagePullPolicy: Never
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
           ports:
             - containerPort: 4005
           env:

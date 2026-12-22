@@ -19,6 +19,13 @@ spec:
         - name: order-service
           image: ecommers-order:v1
           imagePullPolicy: Never
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
           ports:
             - containerPort: 4003
           env:
