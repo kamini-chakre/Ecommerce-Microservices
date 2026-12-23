@@ -1,4 +1,4 @@
-
+```yaml
 name: E-commerce Microservices CI
 
 on:
@@ -36,7 +36,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: ${{ matrix.service }}/package-lock.json
 
@@ -66,7 +66,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: frontend/package-lock.json
 
@@ -78,3 +78,50 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+  docker-security:
+    name: Docker Build and Trivy Scan
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        service:
+          - cart-service
+          - inventory-service
+          - order-service
+          - payment-service
+          - product-service
+          - user-service
+          - frontend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            -t ecommerce-${{ matrix.service }}:ci \
+            ./${{ matrix.service }}
+
+      - name: Install Trivy
+        uses: aquasecurity/setup-trivy@v0.2.3
+        with:
+          version: latest
+
+      - name: Scan Docker image
+        run: |
+          trivy image \
+            --severity CRITICAL \
+            --exit-code 1 \
+            ecommerce-${{ matrix.service }}:ci
+
+      - name: Report HIGH and CRITICAL vulnerabilities
+        if: always()
+        run: |
+          trivy image \
+            --severity HIGH,CRITICAL \
+            --format table \
+            ecommerce-${{ matrix.service }}:ci
+```
