@@ -124,4 +124,3 @@ jobs:
             --severity HIGH,CRITICAL \
             --format table \
             ecommerce-${{ matrix.service }}:ci
-```
