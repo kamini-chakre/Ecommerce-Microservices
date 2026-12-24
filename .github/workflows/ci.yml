@@ -78,10 +78,15 @@ jobs:
 
       - name: Production build
         run: npm run build
-
+        
   docker-security:
     name: Docker Build and Trivy Scan
+    needs: [backend-check, frontend-check]
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
 
     strategy:
       fail-fast: false
@@ -116,6 +121,21 @@ jobs:
             --severity CRITICAL \
             --exit-code 1 \
             ecommerce-${{ matrix.service }}:ci
+
+      - name: Login to GitHub Container Registry
+        if: github.event_name == 'push'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push Docker image to GHCR
+        if: github.event_name == 'push'
+        run: |
+          IMAGE_NAME=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/ecommerce-${{ matrix.service }}
+          docker tag ecommerce-${{ matrix.service }}:ci $IMAGE_NAME:latest
+          docker push $IMAGE_NAME:latest
 
       - name: Report HIGH and CRITICAL vulnerabilities
         if: always()
