@@ -16,8 +16,8 @@ spec:
     spec:
       containers:
         - name: cart-service
-          image: ecommerce-cart:v1
-          imagePullPolicy: Never
+          image: ghcr.io/kamini-chakre/ecommerce-cart-service:latest
+          imagePullPolicy: Always
           resources:
             requests:
               cpu: "50m"

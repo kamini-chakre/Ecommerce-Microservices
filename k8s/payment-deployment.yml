@@ -16,8 +16,8 @@ spec:
     spec:
       containers:
         - name: payment-service
-          image: ecommers-payment:v1
-          imagePullPolicy: Never
+          image: ghcr.io/kamini-chakre/ecommerce-payment-service:latest
+          imagePullPolicy: Always
           resources:
             requests:
               cpu: "50m"

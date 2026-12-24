@@ -1,9 +1,10 @@
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: frontend
   namespace: ecommers
-spec: 
+spec:
   replicas: 1
   selector:
     matchLabels:
@@ -15,8 +16,8 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: ecommers-frontend:v2 
-          imagePullPolicy: Never
+          image: ghcr.io/kamini-chakre/ecommerce-frontend:latest
+          imagePullPolicy: Always
           resources:
             requests:
               cpu: "25m"
@@ -25,4 +26,4 @@ spec:
               cpu: "100m"
               memory: "128Mi"
           ports:
-           - containerPort: 80
+            - containerPort: 80

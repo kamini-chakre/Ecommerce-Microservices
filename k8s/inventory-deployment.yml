@@ -16,8 +16,8 @@ spec:
     spec:
       containers:
         - name: inventory-service
-          image: ecommers-inventory:v1
-          imagePullPolicy: Never
+          image: ghcr.io/kamini-chakre/ecommerce-inventory-service:latest
+          imagePullPolicy: Always
           resources:
             requests:
               cpu: "50m"

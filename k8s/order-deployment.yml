@@ -1,5 +1,4 @@
 
-
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -17,8 +16,8 @@ spec:
     spec:
       containers:
         - name: order-service
-          image: ecommers-order:v1
-          imagePullPolicy: Never
+          image: ghcr.io/kamini-chakre/ecommerce-order-service:latest
+          imagePullPolicy: Always
           resources:
             requests:
               cpu: "50m"
