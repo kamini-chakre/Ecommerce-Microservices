@@ -8,6 +8,7 @@ const pool = mysql.createPool({
   database: process.env.DB_NAME || 'ecommerce',
   waitForConnections: true,
   connectionLimit: 10,
+  allowPublicKeyRetrieval: true,
 });
 
 module.exports = pool;
