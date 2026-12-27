@@ -2,7 +2,7 @@
 
 A containerized E-Commerce application built using a **Microservices Architecture** and deployed on Kubernetes with GitOps-based continuous delivery.
 
-This project demonstrates an end-to-end DevOps workflow using Docker, Kubernetes, GitHub Actions, Argo CD, GitHub Container Registry (GHCR), and Trivy.
+This project demonstrates an end-to-end DevOps workflow using Docker, Kubernetes, GitHub Actions, Argo CD, GitHub Container Registry (GHCR), Trivy, Prometheus, and Grafana.
 
 ## Architecture
 
@@ -29,9 +29,11 @@ The application consists of seven independent application services and one MySQL
 - **Containers:** Docker
 - **Container Registry:** GitHub Container Registry (GHCR)
 - **Orchestration:** Kubernetes (Minikube)
-- **CI/CD:** GitHub Actions
-- **GitOps / Continuous Delivery:** Argo CD
+- **CI:** GitHub Actions
+- **GitOps / CD:** Argo CD
 - **Security Scanning:** Trivy
+- **Monitoring:** Prometheus, Grafana
+- **Kubernetes Metrics:** Node Exporter, kube-state-metrics, cAdvisor
 - **Version Control:** Git and GitHub
 
 ## DevOps Implementation
@@ -42,16 +44,18 @@ The application consists of seven independent application services and one MySQL
 - Used Docker multi-stage builds for the frontend.
 - Created `.dockerignore` files to reduce unnecessary build context.
 - Built container images for application services.
+- Used Node.js 22 Alpine images for application containers.
 
 ### 2. GitHub Actions – CI Pipeline
 
 Automated CI workflow triggered on push and pull requests.
 
 Pipeline includes:
+
 - Checkout source code.
 - Set up Node.js 22.
 - Install dependencies using `npm ci`.
-- Run npm audit.
+- Run `npm audit`.
 - Perform JavaScript syntax checks.
 - Build the frontend.
 - Build Docker images.
@@ -68,6 +72,7 @@ Pipeline includes:
 - Publish seven application Docker images to GHCR.
 - Use GitHub Actions for automated image publishing.
 - Configure Kubernetes deployments to pull images from GHCR.
+- Use public container images for Kubernetes deployments.
 
 ### 5. Kubernetes Deployment
 
@@ -77,7 +82,7 @@ Pipeline includes:
 - Exposed the frontend using NodePort.
 - Configured environment variables and Kubernetes Secrets.
 - Configured resource requests and limits.
-- Used imagePullPolicy: Always for application images.
+- Used `imagePullPolicy: Always` for application images.
 
 ### 6. Argo CD – GitOps CD
 
@@ -87,121 +92,8 @@ Pipeline includes:
 - Managed Kubernetes application state through Git.
 - Verified Synced and Healthy application status.
 
-## CI/CD Workflow
+### 7. Monitoring with Prometheus and Grafana
 
-```text
-Developer
-    |
-    v
-GitHub Repository
-    |
-    v
-GitHub Actions
-    |
-    +--> Backend CI
-    |
-    +--> Frontend CI
-    |
-    +--> Docker Build
-    |
-    +--> Trivy Security Scan
-    |
-    v
-GitHub Container Registry
-    |
-    v
-Argo CD
-    |
-    v
-Kubernetes (Minikube)
-    |
-    v
-E-Commerce Application
-```
+Implemented Kubernetes monitoring using Prometheus and Grafana.
 
-## Kubernetes Services
-
-| Service | Kubernetes Type | Port |
-|---|---|---:|
-| Frontend | NodePort | 30080 |
-| User Service | ClusterIP | 4000 |
-| Product Service | ClusterIP | 4001 |
-| Cart Service | ClusterIP | 4002 |
-| Order Service | ClusterIP | 4003 |
-| Payment Service | ClusterIP | 4004 |
-| Inventory Service | ClusterIP | 4005 |
-| Database | ClusterIP | 3306 |
-
-## Local Development Prerequisites
-
-- Node.js
-- npm
-- MySQL 8
-- Docker Desktop
-- Git
-
-Configure the required environment variables for each service before running the application locally.
-
-Backend environment variables include:
-
-- `DB_HOST`
-- `DB_PORT`
-- `DB_USER`
-- `DB_PASSWORD`
-- `DB_NAME`
-- `JWT_SECRET`
-- Service URLs
-
-Never commit passwords, API keys, or other secrets to GitHub.
-
-## Kubernetes Deployment
-
-Prerequisites:
-- Docker Desktop
-- Minikube
-- kubectl
-- Argo CD
-
-The Kubernetes manifests are available in the `k8s/` directory.
-
-Argo CD is configured to synchronize the manifests from the GitHub repository.
-
-Check deployment status:
-
-```bash
-kubectl get pods -n ecommers
-kubectl get services -n ecommers
-```
-
-Check Argo CD application:
-
-```bash
-kubectl get applications -n argocd
-```
-
-Access the frontend:
-
-```bash
-minikube service frontend -n ecommers --url
-```
-
-## Project Highlights
-
-- Seven independently containerized microservices.
-- Automated CI pipeline using GitHub Actions.
-- Docker image publishing to GHCR.
-- Automated vulnerability scanning using Trivy.
-- Kubernetes-based application deployment.
-- GitOps-based continuous delivery using Argo CD.
-- MySQL database integration.
-- End-to-end application testing.
-
-## Repository
-
-GitHub: https://github.com/kamini-chakre/Ecommerce-Microservices
-
-## Author
-
-**Kamini Chakre**
-
-Cloud & DevOps Engineering Enthusiast
+**Prometheus
