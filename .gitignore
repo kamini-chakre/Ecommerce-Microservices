@@ -18,3 +18,8 @@ k8s/database-secret.yml
 # Local database backups
 *.sql.backup
 *.dump
+# Grafana local backup
+grafana.db.backup
+
+# README local backup
+README-backup.md
