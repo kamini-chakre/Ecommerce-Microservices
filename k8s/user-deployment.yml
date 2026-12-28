@@ -27,6 +27,18 @@ spec:
               memory: "512Mi"
           ports:
             - containerPort: 4000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 4000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 4000
+            initialDelaySeconds: 15
+            periodSeconds: 20
           env:
             - name: DB_HOST
               value: "database"

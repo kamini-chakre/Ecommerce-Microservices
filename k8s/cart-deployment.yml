@@ -27,6 +27,18 @@ spec:
               memory: "256Mi"
           ports:
             - containerPort: 4002
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 4002
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 4002
+            initialDelaySeconds: 15
+            periodSeconds: 20
           env:
             - name: DB_HOST
               value: "database"
